@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RankQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 flex min-h-screen font-sans">
+    <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
+        <div class="mx-auto w-full max-w-sm lg:w-96">
+            <div class="mb-8">
+                <a href="/" class="flex items-center gap-2 text-brand-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span class="text-2xl font-bold">RankQuest</span>
+                </a>
+                <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+                    Welcome back
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">
+                    Or
+                    <a href="{{ route('register') }}" class="font-medium text-brand-600 hover:text-brand-500 transition-colors duration-200">
+                        start a new quest today
+                    </a>
+                </p>
+            </div>
+
+            <div class="mt-8">
+                <div class="mt-6">
+                    <form action="{{ url('/login') }}" method="POST" class="space-y-6">
+                        @csrf
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700"> Email address </label>
+                            <div class="mt-1">
+                                <input id="email" name="email" type="email" autocomplete="email" required 
+                                    class="appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent sm:text-sm transition-all duration-200" 
+                                    value="{{ old('email') }}"
+                                    placeholder="you@example.com">
+                            </div>
+                            @error('email')
+                                <p class="text-red-500 text-xs mt-1 flex items-center gap-1">
+                                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="password" class="block text-sm font-medium text-gray-700"> Password </label>
+                            <div class="mt-1">
+                                <input id="password" name="password" type="password" autocomplete="current-password" required 
+                                    class="appearance-none block w-full px-3 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent sm:text-sm transition-all duration-200"
+                                    placeholder="••••••••">
+                            </div>
+                            @error('password')
+                                <p class="text-red-500 text-xs mt-1 flex items-center gap-1">
+                                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input id="remember_me" name="remember" type="checkbox" class="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 rounded transition-colors duration-200">
+                                <label for="remember_me" class="ml-2 block text-sm text-gray-900">
+                                    Remember me
+                                </label>
+                            </div>
+
+                            <div class="text-sm">
+                                <a href="#" class="font-medium text-brand-600 hover:text-brand-500 transition-colors duration-200">
+                                    Forgot your password?
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all duration-200 transform hover:-translate-y-0.5">
+                                Sign in
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hidden lg:block relative w-0 flex-1">
+        <div class="absolute inset-0 h-full w-full bg-brand-900 overflow-hidden">
+            <!-- Abstract Background Pattern -->
+            <svg class="absolute left-0 bottom-0 h-full w-full text-brand-800 opacity-20 transform scale-150" fill="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 0 L50 100 L100 0 Z" />
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-600/90 to-brand-900/90 mix-blend-multiply"></div>
+            
+            <div class="relative h-full flex flex-col justify-center items-center text-center p-12 text-white">
+                <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 max-w-md border border-white/20 shadow-2xl">
+                    <div class="mb-6 inline-flex p-4 bg-white/20 rounded-full">
+                        <span class="text-4xl">🚀</span>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Ready to Level Up?</h3>
+                    <p class="text-brand-100 text-lg leading-relaxed">
+                        "Education is the most powerful weapon which you can use to change the world."
+                    </p>
+                    <div class="mt-6 flex justify-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-white"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
