@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SimpleAuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,25 +21,15 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [SimpleAuthController::class, 'logout'])->name('logout');
     
-    Route::get('/dashboard', function () {
-        /** @var \App\Models\User $user */
-        $user = auth()->user();
-        $user->load('ranks', 'completedSubjects');
-
-        $currentRank = $user->ranks->sortByDesc('sequence')->first();
-        
-        // If user has no rank, assign Nursery (fallback if seeder missed or new user logic changed)
-        if (!$currentRank) {
-            $nursery = \App\Models\Rank::where('name', 'Nursery')->first();
-            if ($nursery) {
-                $user->ranks()->attach($nursery->id);
-                $currentRank = $nursery;
-            }
-        }
-        
-        // Get subjects for current rank
-        $subjects = $currentRank ? $currentRank->subjects : collect();
-        
-        return view('dashboard', compact('user', 'currentRank', 'subjects'));
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+    Route::post('/profile/photo', [DashboardController::class, 'updateProfilePhoto'])->name('profile.photo.update');
+    Route::get('/subjects/{subject}', [DashboardController::class, 'showSubject'])->name('subjects.show');
+    Route::post('/modules/{module}/complete', [DashboardController::class, 'completeModule'])->name('modules.complete');
 });
+
+// Admin Routes (Publicly Accessible)
+Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+Route::post('/admin/ranks', [AdminController::class, 'storeRank'])->name('admin.ranks.store');
+Route::post('/admin/subjects', [AdminController::class, 'storeSubject'])->name('admin.subjects.store');
+Route::post('/admin/modules', [AdminController::class, 'storeModule'])->name('admin.modules.store');
